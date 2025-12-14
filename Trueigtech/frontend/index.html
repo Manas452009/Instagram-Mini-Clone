@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Instagram</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Auth Section -->
+        <div id="auth-section" class="section">
+            <h2>Welcome to Mini Instagram</h2>
+            <div class="auth-container">
+                <div class="auth-form">
+                    <h3>Register</h3>
+                    <input type="text" id="register-username" placeholder="Username" required>
+                    <input type="email" id="register-email" placeholder="Email" required>
+                    <input type="password" id="register-password" placeholder="Password (min 6 chars)" required>
+                    <button onclick="register()">Register</button>
+                </div>
+                <div class="auth-form">
+                    <h3>Login</h3>
+                    <input type="email" id="login-email" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button onclick="login()">Login</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App Section -->
+        <div id="app-section" class="section hidden">
+            <div class="header">
+                <h2>Mini Instagram</h2>
+                <button onclick="logout()">Logout</button>
+            </div>
+
+            <div class="main-container">
+                <!-- Left Column - User Info -->
+                <div class="left-column">
+                    <div class="user-card">
+                        <h3 id="current-username">User</h3>
+                        <p id="user-followers">Followers: 0</p>
+                        <p id="user-following">Following: 0</p>
+                    </div>
+                    <div class="create-post">
+                        <h4>Create New Post</h4>
+                        <input type="text" id="post-image-url" placeholder="Image URL">
+                        <textarea id="post-caption" placeholder="Caption"></textarea>
+                        <button onclick="createPost()">Post</button>
+                    </div>
+                </div>
+
+                <!-- Middle Column - Feed -->
+                <div class="middle-column">
+                    <h3>Your Feed</h3>
+                    <button onclick="loadFeed()">Refresh Feed</button>
+                    <div id="feed" class="feed"></div>
+                </div>
+
+                <!-- Right Column - Suggestions -->
+                <div class="right-column">
+                    <h3>Suggestions</h3>
+                    <div id="suggestions"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
